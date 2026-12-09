@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Vuelve a intentarlo · FoodBridge{% endblock %}
+{% block content %}
+<div class="saludo">
+  <h1>Vuelve a intentarlo</h1>
+  <p>La página llevaba un rato abierta y, por seguridad, no hemos podido enviar el formulario. No se ha guardado nada.</p>
+</div>
+<a class="btn btn-verde" href="{% url 'cuentas:login' %}">Volver a Acceder</a>
+{% endblock %}

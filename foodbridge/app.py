@@ -31,3 +31,9 @@ def service_worker(request):
     respuesta = render(request, "app/sw.js", content_type="application/javascript")
     respuesta["Cache-Control"] = "no-cache"  # así el móvil siempre coge la última versión
     return respuesta
+
+
+def fallo_csrf(request, reason=""):
+    """Si un formulario caduca (p. ej., la página de Acceder llevaba mucho rato abierta), en vez de la
+    pantalla blanca de Django enseñamos una de FoodBridge con un botón para volver a intentarlo."""
+    return render(request, "app/fallo_csrf.html", status=403)

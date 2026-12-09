@@ -3,6 +3,9 @@
 Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 
 ## Ahora
+- [ ] Comprobar en el iPhone que **Plaza entra sin el error 403** (actualizar la web y cerrar/abrir la app).
+- [ ] Ojo: `datos_demo --lotes-nuevos` borra TODOS los lotes, también los de comercios reales. Cuando haya
+      comercios de verdad, no usarlo (o cambiarlo para que borre solo los de la demo).
 - [ ] Comprobar en el iPhone de Diego el **puente en vertical** (se ve entero, con botones debajo) y `#directo`.
 - [ ] Aplicar la **app (PWA)** en PythonAnywhere y probar a instalarla en el iPhone y en un Android
       (`/app/instalar/`).

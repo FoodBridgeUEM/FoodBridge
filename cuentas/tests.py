@@ -129,3 +129,31 @@ class AppMovilTests(TestCase):
         self.assertEqual(self.client.get("/sw.js")["Content-Type"], "application/javascript")
         self.assertContains(self.client.get("/app/instalar/"), "Descarga la app")
         self.assertContains(self.client.get("/app/sin-conexion/"), "Sin conexión")
+
+
+class FormulariosSeguridadTests(TestCase):
+    def test_el_service_worker_no_toca_los_formularios(self):
+        sw = self.client.get("/sw.js").content.decode()
+        self.assertIn('e.request.method !== "GET"', sw)
+
+    def test_login_con_csrf_desde_la_web_oficial(self):
+        from django.test import Client
+        Usuario.objects.create_user(email="plaza@ejemplo.es", password="UnaClaveSegura-2026",
+                                    rol=Usuario.Rol.COMERCIO, estado=Usuario.Estado.APROBADO)
+        c = Client(enforce_csrf_checks=True, HTTP_HOST="foodbridgeuem.eu.pythonanywhere.com")
+        with self.settings(ALLOWED_HOSTS=["foodbridgeuem.eu.pythonanywhere.com"]):
+            pagina = c.get(reverse("cuentas:login"), secure=True)
+            token = pagina.cookies["csrftoken"].value
+            respuesta = c.post(reverse("cuentas:login"),
+                               {"username": "plaza@ejemplo.es", "password": "UnaClaveSegura-2026",
+                                "csrfmiddlewaretoken": token},
+                               secure=True, HTTP_ORIGIN="https://foodbridgeuem.eu.pythonanywhere.com",
+                               HTTP_REFERER="https://foodbridgeuem.eu.pythonanywhere.com/cuentas/entrar/")
+        self.assertEqual(respuesta.status_code, 302)
+
+    def test_si_falla_el_csrf_sale_una_pagina_de_foodbridge(self):
+        from django.test import Client
+        c = Client(enforce_csrf_checks=True)
+        respuesta = c.post(reverse("cuentas:login"), {"username": "x@ejemplo.es", "password": "x"})
+        self.assertEqual(respuesta.status_code, 403)
+        self.assertContains(respuesta, "Vuelve a intentarlo", status_code=403)

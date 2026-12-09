@@ -1,7 +1,7 @@
 // Service worker de FoodBridge. Solo hace una cosa: si no hay internet,
 // enseña la página "Sin conexión" en lugar del error del navegador.
 // No guarda datos de los lotes: siempre se ve la información real del servidor.
-var CACHE = "foodbridge-v1";
+var CACHE = "foodbridge-v2";
 var SIN_CONEXION = "/app/sin-conexion/";
 
 self.addEventListener("install", function (e) {
@@ -17,6 +17,8 @@ self.addEventListener("activate", function (e) {
 });
 
 self.addEventListener("fetch", function (e) {
-  if (e.request.mode !== "navigate") return;  // fotos, estilos, etc.: como siempre
+  // Solo páginas normales (GET). Los formularios (Acceder, publicar, PIN…) van directos al servidor:
+  // si el service worker los reenviara, Safari puede perder datos y Django lo rechaza (error CSRF 403).
+  if (e.request.mode !== "navigate" || e.request.method !== "GET") return;
   e.respondWith(fetch(e.request).catch(function () { return caches.match(SIN_CONEXION); }));
 });

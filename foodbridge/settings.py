@@ -20,6 +20,13 @@ SECRET_KEY = os.environ.get(
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+# Webs desde las que se aceptan formularios (protección CSRF). La web oficial va siempre con https.
+CSRF_TRUSTED_ORIGINS = ["https://" + h.strip() for h in ALLOWED_HOSTS if h.strip() and h.strip() not in ("localhost", "127.0.0.1")]
+CSRF_TRUSTED_ORIGINS += ["https://foodbridgeuem.eu.pythonanywhere.com", "https://dacebesss.eu.pythonanywhere.com"]
+# PythonAnywhere atiende con https y le pasa la petición a Django avisando con esta cabecera.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Si un formulario falla por seguridad, se ve una página de FoodBridge en vez de la pantalla blanca.
+CSRF_FAILURE_VIEW = "foodbridge.app.fallo_csrf"
 
 
 # --- Apps del proyecto -----------------------------------------------------
