@@ -15,8 +15,14 @@
 
   if (esIphone) { $("ins-qr").hidden = true; $("ins-android").hidden = true; }
   if (esAndroid) { $("ins-qr").hidden = true; $("ins-iphone").hidden = true; }
-  // En iPhone, Chrome/Firefox/Edge no dejan instalar: hay que usar Safari.
-  if (esIphone && /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) $("ins-safari").hidden = false;
+  // Desde iOS 16.4, Chrome, Edge y Firefox también instalan la app; solo cambia dónde está "Compartir".
+  if (esIphone && /CriOS|EdgiOS/.test(ua)) {
+    $("ins-donde").textContent = "(arriba, a la derecha de la barra de direcciones)";
+    $("ins-mas").hidden = false;
+  } else if (esIphone && /FxiOS/.test(ua)) {
+    $("ins-donde").textContent = "(en el menú de Firefox)";
+    $("ins-mas").hidden = false;
+  }
 
   // En el ordenador: QR para abrir esta página en el móvil.
   if (!esIphone && !esAndroid) {
