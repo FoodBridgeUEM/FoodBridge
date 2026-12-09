@@ -1,6 +1,6 @@
 # Visita a Lidl Villaviciosa de Odón
 
-Volver a [[Inicio]] · [[pendientes]]
+Volver a [[Inicio]] · [[pendientes]] · Correo para después: [[email-lidl]]
 
 Lidl de **C/ Berlín, 2** (abre de lunes a domingo de 9:00 a 22:00; ver [[../contactos_villaviciosa]]).
 Objetivo: que el encargado vea FoodBridge funcionando y conseguir **un piloto de un mes** o **el contacto de
