@@ -29,7 +29,9 @@ Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 - [ ] **Cajas** (varios productos por lote, escáner continuo): hechas pero aparcadas. Guardadas en la rama
       **`cajas`** de GitHub (commit `2808c02`) y quitadas de `main`. Para recuperarlas: `git revert` del commit
       que las quitó, o fusionar la rama `cajas`.
-- [ ] Probar el escáner en un **Android** (en iPhone ya funciona).
+- [ ] Probar el escáner en un **Android** real y con los chicles en el iPhone (en simulación lee todo bien).
+- [ ] Si algún producto de Lidl no está en Open Food Facts, se puede añadir gratis desde su app (así queda
+      para siempre para todos).
 
 ## Después
 - [ ] **Hacer la aplicación de FoodBridge** (después de terminar la web). Opciones a decidir:

@@ -62,6 +62,18 @@ class PublicarTests(TestCase):
         self.assertEqual(lote.comercio, self.comercio)
         self.assertEqual(timezone.localtime(lote.recogida_inicio).hour, 18)
 
+    def test_acepta_los_formatos_del_escaner(self):
+        # EAN-13, EAN-8 y UPC-A (12 números; también el que sale al convertir un UPC-E de chicles o caramelos)
+        for codigo in ["8410000810004", "40063812", "036000291452", "042100005264"]:
+            r = self.client.post(reverse("lotes:publicar"), datos_formulario(codigo_barras=codigo))
+            self.assertRedirects(r, reverse("cuentas:panel"))
+        self.assertEqual(Lote.objects.count(), 4)
+
+    def test_rechaza_un_codigo_mal_leido(self):
+        r = self.client.post(reverse("lotes:publicar"), datos_formulario(codigo_barras="8410000810005"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(Lote.objects.count(), 0)
+
     def test_no_se_puede_donar_un_producto_caducado(self):
         ayer = (HOY() - datetime.timedelta(days=1)).isoformat()
         r = self.client.post(reverse("lotes:publicar"), datos_formulario(fecha=ayer))

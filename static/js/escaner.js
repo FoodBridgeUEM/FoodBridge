@@ -1,7 +1,8 @@
 /*
   FoodBridge · escáner de códigos de barras
   -----------------------------------------
-  1. Abre la cámara trasera del móvil y lee el código de barras (EAN-13, EAN-8, UPC-A).
+  1. Abre la cámara trasera del móvil y lee el código de barras (EAN-13, EAN-8, UPC-A y UPC-E,
+     el código corto de los paquetes pequeños, como chicles o caramelos).
      Para evitar lecturas erróneas, solo acepta un código si su dígito de control
      cuadra y si se ha leído dos veces seguidas igual.
      - Si el navegador sabe leer códigos por sí solo (Chrome en Android), usa eso.
@@ -16,7 +17,7 @@
   "use strict";
 
   var API = "https://world.openfoodfacts.org/api/v2/product/";
-  var CAMPOS_API = "code,product_name,product_name_es,brands,product_quantity,product_quantity_unit,image_front_url,categories_tags,allergens_tags";
+  var CAMPOS_API = "code,product_name,product_name_es,product_name_en,product_name_fr,generic_name_es,generic_name,abbreviated_product_name,brands,product_quantity,product_quantity_unit,image_front_url,categories_tags,allergens_tags";
 
   var $ = function (id) { return document.getElementById(id); };
   var form = document.querySelector(".formulario-lote");
@@ -45,7 +46,10 @@
   var botonLinterna = $("linterna");
 
   // Cada vez que la cámara "cree" ver un código, pasa por aquí.
-  function candidato(codigo) {
+  // "corto" = la lectura es un UPC-E (8 números): se convierte a su forma larga (UPC-A, 12 números).
+  function candidato(codigo, corto) {
+    codigo = String(codigo || "").trim();
+    if (corto) codigo = upcEaUpcA(codigo) || "";
     if (!digitoDeControlCorrecto(codigo)) return;   // lectura a medias: la ignoramos
     if (codigo === ultimaLectura) vecesSeguidas++;
     else { ultimaLectura = codigo; vecesSeguidas = 1; }
@@ -93,7 +97,7 @@
       var nativo = false;
       if ("BarcodeDetector" in window) {
         var formatos = await window.BarcodeDetector.getSupportedFormats();
-        nativo = formatos.indexOf("ean_13") !== -1;
+        nativo = formatos.indexOf("ean_13") !== -1 && formatos.indexOf("ean_8") !== -1;
       }
       if (nativo) conDetectorNativo();
       else if (window.ZXing) conZXing();
@@ -110,13 +114,13 @@
   }
 
   function conDetectorNativo() {
-    var detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a"] });
+    var detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
     buscando = true;
     (async function mirar() {
       if (!buscando) return;
       try {
         var codigos = await detector.detect(video);
-        codigos.forEach(function (c) { candidato(c.rawValue); });
+        codigos.forEach(function (c) { candidato(c.rawValue, c.format === "upc_e"); });
         if (!buscando) return;
       } catch (e) { /* fotograma sin datos: seguimos */ }
       setTimeout(mirar, 100);
@@ -126,12 +130,12 @@
   function conZXing() {
     var Z = window.ZXing;
     var pistas = new Map();
-    pistas.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A]);
+    pistas.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
     // Ojo: NO activar TRY_HARDER. Lo probamos y en esta versión de ZXing impide leer los EAN.
     lectorZXing = new Z.BrowserMultiFormatReader(pistas, 100);
     buscando = true;
     lectorZXing.decodeFromStream(flujo, video, function (resultado) {
-      if (resultado && buscando) candidato(resultado.getText());
+      if (resultado && buscando) candidato(resultado.getText(), resultado.getBarcodeFormat() === Z.BarcodeFormat.UPC_E);
     });
   }
 
@@ -187,6 +191,52 @@
 
   function codigoValido(c) { return /^\d{8,14}$/.test(c); }
 
+  // UPC-E (8 números) → UPC-A (12 números). Es el mismo código "comprimido": se quitan ceros.
+  function upcEaUpcA(c) {
+    if (!/^[01]\d{7}$/.test(c)) return null;
+    var d = c.slice(1, 7), ultimo = d[5], medio;
+    if ("012".indexOf(ultimo) !== -1) medio = d[0] + d[1] + ultimo + "0000" + d[2] + d[3] + d[4];
+    else if (ultimo === "3") medio = d[0] + d[1] + d[2] + "00000" + d[3] + d[4];
+    else if (ultimo === "4") medio = d[0] + d[1] + d[2] + d[3] + "00000" + d[4];
+    else medio = d[0] + d[1] + d[2] + d[3] + d[4] + "0000" + ultimo;
+    return c[0] + medio + c[7];
+  }
+
+  // Si escriben a mano un código de 8 números que no cuadra como EAN-8, puede ser un UPC-E.
+  function normalizar(c) {
+    if (c.length === 8 && !digitoDeControlCorrecto(c)) {
+      var largo = upcEaUpcA(c);
+      if (largo && digitoDeControlCorrecto(largo)) return largo;
+    }
+    return c;
+  }
+
+  // Un mismo producto puede estar guardado con 12 o con 13 números (un 0 delante): probamos las dos.
+  function variantes(c) {
+    var v = [c];
+    if (c.length === 12) v.push("0" + c);
+    if (c.length === 13 && c[0] === "0") v.push(c.slice(1));
+    return v;
+  }
+
+  // Pide un producto a Open Food Facts con un límite de tiempo (si no, con mala cobertura se quedaría colgado).
+  async function pedir(codigo) {
+    for (var intento = 0; intento < 2; intento++) {
+      var control = window.AbortController ? new AbortController() : null;
+      var reloj = control ? setTimeout(function () { control.abort(); }, 8000) : null;
+      try {
+        var r = await fetch(API + encodeURIComponent(codigo) + ".json?fields=" + CAMPOS_API,
+                            { headers: { Accept: "application/json" }, signal: control ? control.signal : undefined });
+        if (r.status === 404) return null;          // no está
+        if (!r.ok) throw new Error("http " + r.status);
+        var datos = await r.json();
+        return (datos && datos.status === 1 && datos.product) ? datos.product : null;
+      } catch (e) {
+        if (intento === 1) throw e;                 // dos fallos seguidos: sin conexión
+      } finally { clearTimeout(reloj); }
+    }
+  }
+
   // El último número de un código de barras es un "dígito de control" que se calcula con los demás.
   // Si no cuadra, el código está mal leído o mal escrito.
   function digitoDeControlCorrecto(c) {
@@ -197,22 +247,23 @@
   }
 
   async function buscar(codigo) {
-    codigo = (codigo || "").trim();
+    codigo = (codigo || "").replace(/\D/g, "");    // quita espacios o guiones si los escriben
     if (!codigoValido(codigo)) { avisar("El código debe tener entre 8 y 14 números.", "error"); return; }
+    codigo = normalizar(codigo);
     if (!digitoDeControlCorrecto(codigo)) { avisar("Ese código no es válido: revisa que todos los números estén bien escritos.", "error"); return; }
     campos.codigo.value = codigo;
     avisar("Buscando el producto…");
     botonBuscar.disabled = true;
     try {
-      var r = await fetch(API + encodeURIComponent(codigo) + ".json?fields=" + CAMPOS_API, { headers: { Accept: "application/json" } });
-      var datos = r.ok ? await r.json() : null;
-      if (!datos || datos.status !== 1 || !datos.product) {
+      var producto = null, lista = variantes(codigo);
+      for (var i = 0; i < lista.length && !producto; i++) producto = await pedir(lista[i]);
+      if (!producto) {
         avisar("Este producto no está en Open Food Facts. Rellena los datos a mano (el código se guarda igual).", "aviso");
         $("encontrado").hidden = true;
         campos.nombre.focus();
         return;
       }
-      rellenar(datos.product);
+      rellenar(producto);
     } catch (e) {
       avisar("No hay conexión con Open Food Facts ahora mismo. Rellena los datos a mano.", "aviso");
     } finally {
@@ -221,7 +272,10 @@
   }
 
   function rellenar(p) {
-    var nombre = (p.product_name_es || p.product_name || "").trim();
+    // El nombre en español si lo hay; si no, el que tenga (algunos productos solo lo tienen en otro idioma).
+    var nombre = [p.product_name_es, p.product_name, p.generic_name_es, p.abbreviated_product_name,
+                  p.product_name_en, p.product_name_fr, p.generic_name]
+      .map(function (t) { return (t || "").trim(); }).filter(Boolean)[0] || "";
     var marca = (p.brands || "").split(",")[0].trim();
     if (nombre) campos.nombre.value = nombre.slice(0, 120);
     if (marca) campos.marca.value = marca.slice(0, 80);
@@ -253,8 +307,13 @@
 
     $("encontrado-nombre").textContent = [nombre, marca].filter(Boolean).join(" · ") || "Producto encontrado";
     $("encontrado").hidden = false;
-    avisar("¡Encontrado! Revisa los datos y completa la cantidad, la fecha y la recogida.", "ok");
-    campos.unidades.focus();
+    if (nombre) {
+      avisar("¡Encontrado! Revisa los datos y completa la cantidad, la fecha y la recogida.", "ok");
+      campos.unidades.focus();
+    } else {
+      avisar("Está en Open Food Facts, pero sin nombre. Escríbelo tú, por favor.", "aviso");
+      campos.nombre.focus();
+    }
   }
 
   function recalcularKg() {

@@ -21,6 +21,14 @@ Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
   FoodBridge («Vuelve a intentarlo») en vez de la pantalla blanca. Probado con service worker activo en
   iPhone Safari, iPhone Chrome, Android y ordenador: las 5 cuentas entran y salen, ciclo reservar → PIN →
   entregar, y registro de un comercio nuevo. 52 pruebas automáticas OK.
+- **Escáner revisado**: ahora busca el producto con 12 y con 13 números (un mismo producto puede estar
+  guardado de las dos formas), tiene límite de tiempo si Open Food Facts no contesta (8 s, con un reintento),
+  coge el nombre en otro idioma si no lo hay en español, avisa si el producto está sin nombre y entiende
+  los códigos UPC-E (8 números) escritos a mano. Probado con 15 cámaras simuladas (EAN-13, EAN-8 y UPC-A;
+  limpio, pequeño, torcido, borroso y con poca luz): todos leídos en menos de 1 s.
+  ⚠️ ZXing (el lector del iPhone) no lee UPC-E por cámara; en España casi no se usa (es de EE. UU.).
+  Android sí lo lee (lector propio del móvil). Open Food Facts es colaborativo: no están todos los productos
+  (sobre todo marcas blancas y frescos); entonces se rellena a mano y el código se guarda igual.
 - Preparación de la visita a **Lidl** (C/ Berlín, 2): Lidl ya dona (1.763.076 kg en 2023, según su memoria);
   la propuesta es un piloto local con registro de cada entrega (Ley 1/2025, convenios de donación desde el 2/4/2026).
 
