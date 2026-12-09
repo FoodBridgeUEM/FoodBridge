@@ -3,6 +3,7 @@
 Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 
 ## Ahora
+- [ ] Comprobar en el iPhone de Diego el **puente en vertical** (se ve entero, con botones debajo) y `#directo`.
 - [ ] Aplicar la **app (PWA)** en PythonAnywhere y probar a instalarla en el iPhone y en un Android
       (`/app/instalar/`).
 - [ ] **Visita a Lidl**: guion de demo (puente `/#directo` + instalar la app + ciclo publicar → reservar → PIN).

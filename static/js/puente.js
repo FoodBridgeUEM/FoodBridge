@@ -490,7 +490,9 @@
         var s = e.llegado ? Math.max(0, 1 - e.t / 1.6) : Math.min(1, (e.x + 66) / 4);
         e.g.position.set(e.x, 0, e.carril * 1.15);
         e.g.scale.setScalar(Math.max(0.0001, s * 1.4));
-        tmp.copy(e.g.position); colocar(e.el, tmp, e.carril > 0 ? 3.6 : 5.6, s < 0.3);
+        // En el móvil en vertical el puente es pequeño: solo se ve el cartel al ENTREGAR (si no, se amontonan).
+        var ocultar = s < 0.3 || (camara.aspect < 1 && !e.llegado);
+        tmp.copy(e.g.position); colocar(e.el, tmp, e.carril > 0 ? 3.6 : 5.6, ocultar);
         if (e.t > 1.8) { escena.remove(e.g); e.el.remove(); if (e.mat) { e.mat.map.dispose(); e.mat.dispose(); } envios.splice(i, 1); }
       }
       for (var j = chispas.length - 1; j >= 0; j--) {
@@ -519,17 +521,64 @@
     var metaPos = new T.Vector3(), metaMira = new T.Vector3();
     var vista = "general", lejos = 1;
     function esMovil() { return lienzo.clientWidth < 700; }
+    // Vistas en las que se tiene que ver el puente ENTERO, con el comercio y la entidad de los extremos.
+    // Sirve para cualquier pantalla: móvil en vertical u horizontal, tablet u ordenador.
+    var VISTAS_ENTERAS = { general: 1, directo: 1, objetivo: 1 };
+    var camPrueba = new T.PerspectiveCamera(), pPrueba = new T.Vector3(), cPos = new T.Vector3(), cMira = new T.Vector3();
+    var BORDES = [];  // puntos que tienen que caber: los edificios de las orillas y sus etiquetas
+    [-1, 1].forEach(function (lado) {
+      [[0, -11.5], [0, 3.5], [9.5, -7.5]].forEach(function (yz) {
+        BORDES.push(new T.Vector3(lado * (ORILLA + 4.8), yz[0], yz[1]));
+      });
+    });
+    function cabe(factor) {
+      // ¿Se ve todo con la cámara alejada "factor" veces? Se prueba con el vaivén a los dos lados.
+      var w = lienzo.clientWidth || 1;
+      var limite = Math.max(0.55, 1 - 150 / w);  // deja sitio a las etiquetas («Entidad social» mide ~120 px)
+      for (var v = -5; v <= 5; v += 10) {
+        camPrueba.position.copy(cPos); camPrueba.position.x += v;
+        camPrueba.position.sub(cMira).multiplyScalar(factor).add(cMira);
+        camPrueba.lookAt(cMira); camPrueba.updateMatrixWorld();
+        for (var i = 0; i < BORDES.length; i++) {
+          pPrueba.copy(BORDES[i]).project(camPrueba);
+          if (Math.abs(pPrueba.x) > limite || pPrueba.z > 1) return false;
+        }
+      }
+      return true;
+    }
+    function calcularLejos() {
+      if (!VISTAS_ENTERAS[vista]) { lejos = camara.aspect < 1 ? 1.35 : 1; }
+      else {
+        camPrueba.fov = camara.fov; camPrueba.aspect = camara.aspect; camPrueba.near = 0.1; camPrueba.far = 2000;
+        camPrueba.updateProjectionMatrix();
+        cPos.copy(metaPos); cMira.copy(metaMira);
+        // En pantallas anchas no se toca nada (factor 1). Si no cabe, se busca el mínimo que cabe.
+        var bajo = 1, alto = 1;
+        if (!cabe(1)) {
+          alto = 1.5; while (!cabe(alto) && alto < 6) alto *= 1.5;
+          for (var n = 0; n < 14; n++) { var m = (bajo + alto) / 2; if (cabe(m)) alto = m; else bajo = m; }
+        }
+        lejos = alto;
+      }
+      // La niebla se aleja con la cámara; si no, al alejarnos el puente quedaría a oscuras.
+      escena.fog.near = 60 * lejos; escena.fog.far = 185 * lejos;
+      camara.far = Math.max(400, 400 * lejos); camara.updateProjectionMatrix();
+    }
     function irA(id) {
       vista = id || (escenaPuente.classList.contains("en-directo") ? "directo" : "general");
       metaPos.fromArray(VISTAS[vista][0]); metaMira.fromArray(VISTAS[vista][1]);
+      // En vertical, el puente va centrado (si no, un extremo se saldría de la pantalla).
+      if (camara.aspect < 1 && VISTAS_ENTERAS[vista]) { metaPos.x -= metaMira.x; metaMira.x = 0; }
+      calcularLejos();
     }
     function medir() {
       var w = lienzo.clientWidth, h = lienzo.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camara.aspect = w / h;
-      lejos = camara.aspect < 1 ? 1.35 : 1;
       camara.fov = camara.aspect < 1 ? 58 : 42;
+      // Móvil en vertical: el puente se ve entero (pequeño) y las tres furgonetas pasan a ser botones debajo.
+      escenaPuente.classList.toggle("vertical", camara.aspect < 1);
       camara.updateProjectionMatrix();
       irA(vista === "general" ? null : vista);
     }
@@ -560,7 +609,12 @@
       proy.copy(v); proy.y += alzado; proy.project(camara);
       var dentro = !extraFuera && proy.z < 1 && Math.abs(proy.x) < 0.97 && Math.abs(proy.y) < 0.97;
       el.classList.toggle("fuera", !dentro);
-      if (dentro) el.style.transform = "translate(" + ((proy.x + 1) / 2 * lienzo.clientWidth).toFixed(1) + "px," + ((1 - proy.y) / 2 * lienzo.clientHeight).toFixed(1) + "px) translate(-50%,-100%)";
+      if (dentro) {
+        // Que la etiqueta no se salga por los lados en pantallas estrechas.
+        var w = lienzo.clientWidth, medio = (el.offsetWidth || 0) / 2 + 6;
+        var px = Math.min(w - medio, Math.max(medio, (proy.x + 1) / 2 * w));
+        el.style.transform = "translate(" + px.toFixed(1) + "px," + ((1 - proy.y) / 2 * lienzo.clientHeight).toFixed(1) + "px) translate(-50%,-100%)";
+      }
     }
     var etqComercio = document.getElementById("etq-comercio"), etqEntidad = document.getElementById("etq-entidad");
     var pComercio = new T.Vector3(-ORILLA, 7.5, -7.5), pEntidad = new T.Vector3(ORILLA, 9.5, -7.5);
@@ -630,6 +684,7 @@
       var w = lienzo.clientWidth, h = lienzo.clientHeight, ox = 0, oy = 0;
       var panel = abierto && paneles[abierto];
       if (!panel && escenaPuente.classList.contains("en-directo")) oy = -h * 0.16;
+      else if (!panel && camara.aspect < 1) oy = -h * 0.12;  // en vertical, el puente un poco más arriba (abajo van los botones)
       if (panel && !panel.hidden) {
         var r = panel.getBoundingClientRect(), c = lienzo.getBoundingClientRect();
         if (esMovil()) oy = (r.top - c.top) / 2 - h / 2;

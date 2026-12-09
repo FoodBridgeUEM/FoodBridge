@@ -7,6 +7,12 @@ Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
   al panel (`/app/`). Página **Descargar la app** (`/app/instalar/`, enlace en el pie y en Acceder) con los pasos
   de iPhone (Safari → Compartir → Añadir a pantalla de inicio), botón de instalar en Android y QR en el ordenador.
   La sesión dura 30 días. Si no hay internet, sale «Sin conexión». Código en `foodbridge/app.py`. 49 pruebas OK.
+- Página Descargar la app con **tres guías**: iPhone · Safari, iPhone · Chrome y Android · Chrome (la de tu móvil sale primero).
+- **Puente en el móvil**: ahora se ve entero (comercio y entidad) en cualquier pantalla. La cámara calcula
+  cuánto alejarse según el ancho; la niebla se aleja con ella. En vertical, las tres furgonetas son botones
+  debajo del puente, y en `#directo` solo sale el cartel al entregar (si no, se amontonaban).
+  Probado en 12 tamaños: iPhone SE, 13, 15 Pro Max, Pixel 7, Galaxy S9+, Galaxy A55, iPad, en vertical y en
+  horizontal, portátil y pantalla grande.
 - Preparación de la visita a **Lidl** (C/ Berlín, 2): Lidl ya dona (1.763.076 kg en 2023, según su memoria);
   la propuesta es un piloto local con registro de cada entrega (Ley 1/2025, convenios de donación desde el 2/4/2026).
 

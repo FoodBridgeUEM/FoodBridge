@@ -27,7 +27,8 @@ Pensada para poder crecer a otros municipios (cada cuenta guarda su municipio).
 - Commits: autor `Diego Acebes <dacezasolucionessl@gmail.com>` + líneas de coautoría de Claude. Rama `main`.
   Push a `https://github.com/FoodBridgeUEM/FoodBridge.git` (organización FoodBridgeUEM, con los 7 del equipo;
   antes estaba en `Dacebesss/FoodBridge`, que redirige aquí).
-- Al terminar una sesión: **actualizar `docs/cerebro/diario.md` y `docs/cerebro/pendientes.md`**.
+- **Cada vez que se termina algo** (no solo al final de la sesión): subirlo a GitHub (`main`) y actualizar
+  `docs/cerebro/diario.md` y `docs/cerebro/pendientes.md` (Obsidian).
 
 ## Técnica (resumen)
 - Django 5.2.18 LTS + SQLite + HTML/CSS propios. Pillow para fotos. Apps: `cuentas` (usuarios y roles), `lotes` y `directo` (simulación para la presentación).

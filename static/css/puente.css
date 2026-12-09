@@ -148,6 +148,12 @@
 }
 
 
+/* Móvil en vertical: el puente se ve entero y las tres furgonetas son botones en columna, debajo */
+.vertical .furgonetas { position: absolute; z-index: 3; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
+.vertical .furgo-etq { position: static; transform: none !important; opacity: 1 !important; pointer-events: auto !important; justify-content: center; min-height: 46px; font-size: 15px; }
+.vertical .pista-puente { display: none; }
+.vertical .etq-envio { max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+
 /* Sin 3D: las tres etiquetas se ven como botones en fila */
 .sin-3d .furgonetas { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 0 16px; }
 .sin-3d .furgo-etq { position: static; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
