@@ -256,3 +256,10 @@ fieldset.campo legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; p
 .instalar .es-mio { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(34,163,90,0.12); }
 .tu-movil { margin: 0; align-self: flex-start; font: 600 12px var(--f-texto); color: var(--bosque); background: var(--menta-claro); padding: 3px 10px; border-radius: 999px; }
 .ins-final { grid-column: 1 / -1; margin: 0; }
+
+/* ---------- Lugar de recogida al publicar ---------- */
+.ubicacion-lote { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--borde); border-radius: 14px; background: var(--suave); }
+.ubic-texto { margin: 0; color: var(--tinta); font-size: 14px; line-height: 1.45; }
+.mapa-ubicacion { height: 170px; }
+.ubic-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.ubicacion-lote .ayuda { margin: 0; }

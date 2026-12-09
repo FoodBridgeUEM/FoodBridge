@@ -26,7 +26,7 @@
   <dl class="lote-datos">
     <div><dt>Recogida</dt><dd>{{ lote.recogida_inicio|date:"l j M" }}, {{ lote.recogida_inicio|time:"H:i" }}–{{ lote.recogida_fin|time:"H:i" }}</dd></div>
     {% if modo == "disponible" or modo == "reserva" %}
-      <div><dt>Dónde</dt><dd>{{ lote.comercio.nombre_entidad }} · {{ lote.comercio.direccion }}</dd></div>
+      <div><dt>Dónde</dt><dd>{{ lote.comercio.nombre_entidad }} · {{ lote.lugar_recogida }}</dd></div>
     {% endif %}
     {% if lote.alergenos %}<div><dt>Alérgenos</dt><dd>{{ lote.alergenos }}</dd></div>{% endif %}
     {% if lote.observaciones %}<div><dt>Notas</dt><dd>{{ lote.observaciones }}</dd></div>{% endif %}

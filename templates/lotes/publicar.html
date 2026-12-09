@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Publicar lote · FoodBridge{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{% static 'vendor/leaflet.css' %}">{% endblock %}
 {% block content %}
 <div class="saludo">
   <h1>Publicar lote</h1>
@@ -103,6 +104,18 @@
       {% include "_campo.html" with field=form.hora_desde %}
       {% include "_campo.html" with field=form.hora_hasta %}
     </div>
+    <div class="ubicacion-lote" id="ubicacion-lote" data-tienda="{{ user.direccion }}"
+         {% if user.en_mapa %}data-tienda-lat="{{ user.latitud|stringformat:'s' }}" data-tienda-lon="{{ user.longitud|stringformat:'s' }}"{% endif %}>
+      <span class="etiqueta-campo">Lugar de recogida</span>
+      <p class="ubic-texto" id="ubic-texto" aria-live="polite">Dirección de tu tienda: {{ user.direccion }}</p>
+      <div class="mapa mapa-ubicacion" id="ubic-mapa" hidden></div>
+      <div class="ubic-botones">
+        <button class="btn btn-borde btn-peque" type="button" id="ubic-usar">Usar dónde estoy ahora</button>
+        <button class="btn btn-borde btn-peque" type="button" id="ubic-tienda" hidden>Usar la dirección de la tienda</button>
+      </div>
+      <p class="ayuda">Al publicar desde el sitio de recogida, la entidad lo verá en el mapa en ese punto.</p>
+      {{ form.latitud }}{{ form.longitud }}{{ form.direccion_recogida }}
+    </div>
     {% include "_campo.html" with field=form.observaciones %}
   </section>
 
@@ -114,4 +127,6 @@
 {% block scripts %}
 <script src="{% static 'vendor/zxing.min.js' %}" defer></script>
 <script src="{% static 'js/escaner.js' %}?v=20261209" defer></script>
+<script src="{% static 'vendor/leaflet.js' %}" defer></script>
+<script src="{% static 'js/ubicacion.js' %}?v=20261209" defer></script>
 {% endblock %}

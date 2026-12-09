@@ -275,3 +275,42 @@ class MapaTests(TestCase):
         self.assertEqual(len(r.context["mapa_comercios"]), 1)
         self.assertEqual(r.context["mapa_comercios"][0]["n"], 2)
         self.assertContains(r, 'id="datos-mapa"')
+
+
+class LugarDeRecogidaTests(TestCase):
+    """El lote se guarda con el punto desde el que se publica (GPS del móvil)."""
+
+    def setUp(self):
+        self.comercio = crear_usuario("plaza@ejemplo.es", Usuario.Rol.COMERCIO)
+        self.comercio.latitud, self.comercio.longitud = Decimal("40.358900"), Decimal("-3.899200")
+        self.comercio.save()
+        self.client.force_login(self.comercio)
+
+    def test_guarda_la_ubicacion_desde_la_que_se_publica(self):
+        self.client.post(reverse("lotes:publicar"), datos_formulario(
+            latitud="40.354000", longitud="-3.912000", direccion_recogida="Calle de prueba, 2 · Villaviciosa de Odón"))
+        lote = Lote.objects.get()
+        self.assertEqual(lote.punto_mapa, (40.354, -3.912))
+        self.assertEqual(lote.lugar_recogida, "Calle de prueba, 2 · Villaviciosa de Odón")
+
+    def test_sin_ubicacion_usa_la_tienda(self):
+        self.client.post(reverse("lotes:publicar"), datos_formulario())
+        lote = Lote.objects.get()
+        self.assertEqual(lote.punto_mapa, (40.3589, -3.8992))
+        self.assertEqual(lote.lugar_recogida, "C/ Mayor, 1")
+
+    def test_ubicacion_fuera_de_la_zona_no_se_guarda(self):
+        self.client.post(reverse("lotes:publicar"), datos_formulario(
+            latitud="41.390000", longitud="2.170000", direccion_recogida="Barcelona"))
+        lote = Lote.objects.get()
+        self.assertIsNone(lote.latitud)
+        self.assertEqual(lote.lugar_recogida, "C/ Mayor, 1")
+
+    def test_el_mapa_de_la_entidad_pone_el_punto_donde_se_publico(self):
+        from cuentas.views import comercios_en_mapa
+        crear_lote(self.comercio, latitud=Decimal("40.354000"), longitud=Decimal("-3.912000"),
+                   direccion_recogida="Calle de prueba, 2")
+        crear_lote(self.comercio)  # este, en la tienda
+        puntos = sorted(comercios_en_mapa(Lote.objects.all()), key=lambda p: p["lat"])
+        self.assertEqual(len(puntos), 2)
+        self.assertEqual((puntos[0]["lat"], puntos[0]["direccion"]), (40.354, "Calle de prueba, 2"))

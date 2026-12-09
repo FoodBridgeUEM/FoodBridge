@@ -74,6 +74,14 @@ class Lote(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
         related_name="lotes_reservados", verbose_name="entidad que lo reserva",
     )
+    # --- Dónde se recoge: el punto desde el que se publicó (GPS del móvil). Si está vacío, la dirección de la tienda.
+    latitud = models.DecimalField("latitud de recogida", max_digits=9, decimal_places=6, null=True, blank=True)
+    longitud = models.DecimalField("longitud de recogida", max_digits=9, decimal_places=6, null=True, blank=True)
+    direccion_recogida = models.CharField(
+        "dirección de recogida", max_length=200, blank=True,
+        help_text="Se rellena sola con la ubicación del móvil al publicar (OpenStreetMap).",
+    )
+
     pin = models.CharField("PIN de recogida", max_length=4, blank=True)
     intentos_pin = models.PositiveSmallIntegerField("intentos de PIN fallidos", default=0)
     motivo_retirada = models.CharField("motivo de la retirada", max_length=120, blank=True)
@@ -86,6 +94,20 @@ class Lote(models.Model):
         verbose_name = "lote"
         verbose_name_plural = "lotes"
         ordering = ["recogida_fin"]
+
+    @property
+    def lugar_recogida(self):
+        """La dirección donde se recoge: la del punto marcado al publicar o, si no, la de la tienda."""
+        return self.direccion_recogida or self.comercio.direccion
+
+    @property
+    def punto_mapa(self):
+        """(latitud, longitud) para el mapa: el punto del lote o, si no tiene, el de la tienda."""
+        if self.latitud is not None and self.longitud is not None:
+            return float(self.latitud), float(self.longitud)
+        if self.comercio.en_mapa:
+            return float(self.comercio.latitud), float(self.comercio.longitud)
+        return None
 
     def __str__(self):
         return f"{self.nombre} · {self.comercio.nombre_entidad}"

@@ -27,16 +27,20 @@ def resumen_entregas(lotes):
 
 
 def comercios_en_mapa(lotes):
-    """Un punto por comercio con lotes disponibles (solo los que han marcado su tienda en el mapa)."""
+    """
+    Un punto por cada sitio de recogida con lotes disponibles.
+    El sitio es donde se publicó el lote (ubicación del móvil); si no se marcó, la tienda del comercio.
+    """
     puntos = {}
     for lote in lotes:
-        c = lote.comercio
-        if not c.en_mapa:
+        punto = lote.punto_mapa
+        if punto is None:
             continue
-        if c.pk not in puntos:
-            puntos[c.pk] = {"nombre": c.nombre_entidad, "direccion": c.direccion, "lat": float(c.latitud),
-                            "lon": float(c.longitud), "n": 0, "ancla": f"lote-{lote.pk}"}
-        puntos[c.pk]["n"] += 1
+        clave = (lote.comercio_id, round(punto[0], 4), round(punto[1], 4))  # ~10 m: mismo sitio
+        if clave not in puntos:
+            puntos[clave] = {"nombre": lote.comercio.nombre_entidad, "direccion": lote.lugar_recogida,
+                             "lat": punto[0], "lon": punto[1], "n": 0, "ancla": f"lote-{lote.pk}"}
+        puntos[clave]["n"] += 1
     return list(puntos.values())
 
 

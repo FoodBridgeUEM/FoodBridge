@@ -3,6 +3,9 @@
 Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
 
 ## 2026-12-09
+- **Lugar de recogida = donde estás al publicar** (9/12): al abrir "Publicar", el móvil pide la ubicación y
+  el lote se guarda con ese punto y la dirección (OpenStreetMap). La entidad lo ve en el mapa allí. Si no hay
+  permiso, se usa la dirección de la tienda. Solo vale dentro de la zona de Villaviciosa. Migración `0002`.
 - **FoodBridge como app del móvil (PWA)**: icono FB en la pantalla de inicio, pantalla completa y entra directo
   al panel (`/app/`). Página **Descargar la app** (`/app/instalar/`, enlace en el pie y en Acceder) con los pasos
   de iPhone (Safari → Compartir → Añadir a pantalla de inicio), botón de instalar en Android y QR en el ordenador.

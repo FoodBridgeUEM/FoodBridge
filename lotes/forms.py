@@ -37,10 +37,14 @@ class LoteForm(forms.ModelForm):
         fields = [
             "codigo_barras", "nombre", "marca", "categoria", "foto", "foto_url",
             "unidades", "kg", "tipo_fecha", "fecha", "alergenos", "observaciones",
+            "latitud", "longitud", "direccion_recogida",
         ]
         widgets = {
             "codigo_barras": forms.HiddenInput(),
             "foto_url": forms.HiddenInput(),
+            "latitud": forms.HiddenInput(),
+            "longitud": forms.HiddenInput(),
+            "direccion_recogida": forms.HiddenInput(),
             "nombre": forms.TextInput(attrs={"placeholder": "Yogures naturales"}),
             "marca": forms.TextInput(attrs={"placeholder": "Opcional"}),
             "foto": forms.ClearableFileInput(attrs={"accept": "image/*", "capture": "environment"}),
@@ -100,6 +104,13 @@ class LoteForm(forms.ModelForm):
 
     def clean(self):
         datos = super().clean()
+        # Ubicación del móvil: o las dos coordenadas o ninguna, y dentro de la zona (Villaviciosa y alrededores).
+        from cuentas.forms import RegistroForm
+        lat, lon = datos.get("latitud"), datos.get("longitud")
+        zona = RegistroForm.ZONA
+        if lat is None or lon is None or not (zona["lat"][0] <= lat <= zona["lat"][1] and zona["lon"][0] <= lon <= zona["lon"][1]):
+            datos["latitud"] = datos["longitud"] = None
+            datos["direccion_recogida"] = ""
         hoy = timezone.localdate()
         tipo, fecha = datos.get("tipo_fecha"), datos.get("fecha")
         dia, desde, hasta = datos.get("dia_recogida"), datos.get("hora_desde"), datos.get("hora_hasta")

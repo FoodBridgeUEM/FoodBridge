@@ -3,6 +3,8 @@
 Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 
 ## Ahora
+- [ ] Probar en el Lidl (antes de la visita) que al publicar con Plaza sale "Lidl" como lugar de recogida:
+  el iPhone pedirá permiso de ubicación → **Permitir**. Dentro del edificio el GPS puede fallar unos metros.
 - [ ] Comprobar en el iPhone que **Plaza entra sin el error 403** (actualizar la web y cerrar/abrir la app).
 - [ ] Ojo: `datos_demo --lotes-nuevos` borra TODOS los lotes, también los de comercios reales. Cuando haya
       comercios de verdad, no usarlo (o cambiarlo para que borre solo los de la demo).
