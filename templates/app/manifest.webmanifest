@@ -1,0 +1,17 @@
+{% load static %}{
+  "name": "FoodBridge",
+  "short_name": "FoodBridge",
+  "description": "Comercios de Villaviciosa de Odón donan la comida a punto de caducar a entidades sociales.",
+  "lang": "es",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#03110A",
+  "icons": [
+    {"src": "{% static 'app/icono-192.png' %}", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "{% static 'app/icono-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "{% static 'app/icono-maskable-512.png' %}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

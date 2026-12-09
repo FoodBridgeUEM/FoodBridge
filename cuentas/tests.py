@@ -99,3 +99,32 @@ class MapaRegistroTests(TestCase):
         self.client.post(reverse("cuentas:registro", args=["comercio"]),
                          datos_registro(latitud="41.390000", longitud="2.170000"))
         self.assertFalse(Usuario.objects.filter(email="prueba@ejemplo.es").exists())
+
+
+class AppMovilTests(TestCase):
+    """FoodBridge como app del móvil (PWA): foodbridge/app.py."""
+
+    def test_el_icono_lleva_a_acceder_si_no_has_entrado(self):
+        respuesta = self.client.get("/app/")
+        self.assertRedirects(respuesta, reverse("cuentas:login"))
+
+    def test_el_icono_lleva_al_panel_si_ya_has_entrado(self):
+        usuario = Usuario.objects.create_user(email="app@ejemplo.es", password="UnaClaveSegura-2026",
+                                              rol=Usuario.Rol.COMERCIO, estado=Usuario.Estado.APROBADO)
+        self.client.force_login(usuario)
+        respuesta = self.client.get("/app/")
+        self.assertRedirects(respuesta, reverse("cuentas:panel"))
+
+    def test_ficha_de_la_app(self):
+        import json
+        respuesta = self.client.get("/manifest.webmanifest")
+        self.assertEqual(respuesta["Content-Type"], "application/manifest+json")
+        ficha = json.loads(respuesta.content)
+        self.assertEqual(ficha["name"], "FoodBridge")
+        self.assertEqual(ficha["start_url"], "/app/")
+        self.assertEqual(ficha["display"], "standalone")
+
+    def test_service_worker_y_paginas(self):
+        self.assertEqual(self.client.get("/sw.js")["Content-Type"], "application/javascript")
+        self.assertContains(self.client.get("/app/instalar/"), "Descarga la app")
+        self.assertContains(self.client.get("/app/sin-conexion/"), "Sin conexión")

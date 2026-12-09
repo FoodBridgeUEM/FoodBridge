@@ -3,6 +3,10 @@
 Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 
 ## Ahora
+- [ ] Aplicar la **app (PWA)** en PythonAnywhere y probar a instalarla en el iPhone y en un Android
+      (`/app/instalar/`).
+- [ ] **Visita a Lidl**: guion de demo (puente `/#directo` + instalar la app + ciclo publicar → reservar → PIN).
+      Pablo: confirmar en el BOE el art. 6.4.b y art. 7 de la Ley 1/2025 (convenios de donación) antes de citarlos.
 - [x] Portada nueva aplicada en la web y probada en el iPhone (11/11): fichas de países, puente,
       furgonetas y **FoodBridge en directo** (ordenador con `/#directo` + iPhone escaneando el QR) ✅
 - [ ] Aplicar en FoodBridgeUEM los últimos cambios (`git pull` → **`migrate`** → `collectstatic` → Reload) y

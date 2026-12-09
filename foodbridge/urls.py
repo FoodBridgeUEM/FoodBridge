@@ -11,6 +11,8 @@ from django.urls import include, path
 
 from cuentas.views import inicio
 
+from . import app
+
 admin.site.site_header = "FoodBridge · Administración"
 admin.site.site_title = "FoodBridge"
 admin.site.index_title = "Panel de administración"
@@ -21,6 +23,12 @@ urlpatterns = [
     path("lotes/", include("lotes.urls")),
     path("directo/", include("directo.urls")),
     path("admin/", admin.site.urls),
+    # App del móvil (PWA)
+    path("app/", app.abrir, name="app_abrir"),
+    path("app/instalar/", app.instalar, name="app_instalar"),
+    path("app/sin-conexion/", app.sin_conexion, name="app_sin_conexion"),
+    path("manifest.webmanifest", app.manifest, name="app_manifest"),
+    path("sw.js", app.service_worker, name="app_sw"),
 ]
 
 # En el ordenador de desarrollo, Django sirve también las fotos subidas.

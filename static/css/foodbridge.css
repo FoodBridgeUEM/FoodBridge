@@ -241,3 +241,15 @@ fieldset.campo legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; p
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Descargar la app (/app/instalar/) ---------- */
+.instalar { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+.instalar h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.ins-qr-caja { width: 200px; max-width: 100%; aspect-ratio: 1; margin: 4px auto; }
+.ins-qr-caja svg { width: 100%; height: 100%; display: block; }
+.pasos-instalar { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: var(--tinta); line-height: 1.5; }
+.pasos-instalar li::marker { color: var(--verde); font-weight: 700; }
+.tecla { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border: 1px solid var(--borde); border-radius: 6px; font-weight: 700; }
+.icono-compartir { width: 20px; height: 20px; vertical-align: -4px; color: #0A84FF; }
+/* En la app instalada no hay barra del navegador: respetamos la muesca del iPhone. */
+@media (display-mode: standalone) { .cabecera { padding-top: env(safe-area-inset-top, 0px); } }

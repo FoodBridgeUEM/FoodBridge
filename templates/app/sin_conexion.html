@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sin conexión · FoodBridge{% endblock %}
+{% block content %}
+<div class="saludo">
+  <h1>Sin conexión</h1>
+  <p>FoodBridge necesita internet para enseñarte los lotes al día. Comprueba la conexión y vuelve a intentarlo.</p>
+</div>
+<button class="btn btn-verde" type="button" onclick="location.reload()">Reintentar</button>
+{% endblock %}

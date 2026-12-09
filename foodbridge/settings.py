@@ -83,6 +83,8 @@ AUTH_USER_MODEL = "cuentas.Usuario"
 LOGIN_URL = "cuentas:login"
 LOGIN_REDIRECT_URL = "cuentas:panel"
 LOGOUT_REDIRECT_URL = "inicio"
+# La sesión dura 30 días: en la app del móvil no hay que volver a escribir la contraseña cada vez.
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

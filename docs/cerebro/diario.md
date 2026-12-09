@@ -2,6 +2,14 @@
 
 Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
 
+## 2026-12-09
+- **FoodBridge como app del móvil (PWA)**: icono FB en la pantalla de inicio, pantalla completa y entra directo
+  al panel (`/app/`). Página **Descargar la app** (`/app/instalar/`, enlace en el pie y en Acceder) con los pasos
+  de iPhone (Safari → Compartir → Añadir a pantalla de inicio), botón de instalar en Android y QR en el ordenador.
+  La sesión dura 30 días. Si no hay internet, sale «Sin conexión». Código en `foodbridge/app.py`. 49 pruebas OK.
+- Preparación de la visita a **Lidl** (C/ Berlín, 2): Lidl ya dona (1.763.076 kg en 2023, según su memoria);
+  la propuesta es un piloto local con registro de cada entrega (Ley 1/2025, convenios de donación desde el 2/4/2026).
+
 ## 2026-11-24
 - El repositorio pasa a la **organización de GitHub FoodBridgeUEM** (https://github.com/FoodBridgeUEM/FoodBridge),
   con los 7 del equipo dentro. La dirección antigua `Dacebesss/FoodBridge` redirige sola.

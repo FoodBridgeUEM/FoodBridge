@@ -7,10 +7,17 @@
   <meta name="description" content="FoodBridge conecta el excedente de los comercios de Villaviciosa de Odón con las entidades sociales que lo necesitan.">
   <title>{% block title %}FoodBridge{% endblock %}</title>
   <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  {# App del móvil (PWA): ficha de la app, icono del iPhone y pantalla completa. Ver foodbridge/app.py #}
+  <link rel="manifest" href="{% url 'app_manifest' %}">
+  <link rel="apple-touch-icon" href="{% static 'app/apple-touch-icon.png' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FoodBridge">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="{% static 'css/foodbridge.css' %}?v=20261123c">
+  <link rel="stylesheet" href="{% static 'css/foodbridge.css' %}?v=20261209">
   {% block estilos %}{% endblock %}
 </head>
 <body class="{% block body_class %}app{% endblock %}">
@@ -47,9 +54,10 @@
   <footer class="pie">
     <div class="envoltura">
       <span>© 2026 FoodBridge · Proyecto académico · 1.º de Ingeniería Informática · UEM</span>
-      <nav aria-label="Información legal"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Contacto</a></nav>
+      <nav aria-label="Información legal"><a href="{% url 'app_instalar' %}">Descargar la app</a><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Contacto</a></nav>
     </div>
   </footer>
   {% block scripts %}{% endblock %}
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{% url 'app_sw' %}").catch(function () {});</script>
 </body>
 </html>
