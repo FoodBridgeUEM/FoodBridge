@@ -253,3 +253,6 @@ fieldset.campo legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; p
 .icono-compartir { width: 20px; height: 20px; vertical-align: -4px; color: #0A84FF; }
 /* En la app instalada no hay barra del navegador: respetamos la muesca del iPhone. */
 @media (display-mode: standalone) { .cabecera { padding-top: env(safe-area-inset-top, 0px); } }
+.instalar .es-mio { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(34,163,90,0.12); }
+.tu-movil { margin: 0; align-self: flex-start; font: 600 12px var(--f-texto); color: var(--bosque); background: var(--menta-claro); padding: 3px 10px; border-radius: 999px; }
+.ins-final { grid-column: 1 / -1; margin: 0; }

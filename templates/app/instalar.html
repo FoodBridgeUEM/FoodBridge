@@ -20,29 +20,41 @@
     <p class="ayuda">Apunta con la cámara del móvil y abre el enlace. Te saldrán los pasos para tu teléfono.</p>
   </section>
 
-  <section class="tarjeta" id="ins-android">
-    <h2>Android</h2>
-    <button class="btn btn-verde btn-bloque" type="button" id="ins-boton" hidden>Instalar FoodBridge</button>
-    <ol class="pasos-instalar" id="ins-android-pasos">
-      <li>Abre esta página en <b>Chrome</b>.</li>
-      <li>Toca el menú <span class="tecla" aria-label="tres puntos">⋮</span> (arriba a la derecha).</li>
-      <li>Toca <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b>).</li>
+  <section class="tarjeta" id="ins-safari" data-orden="iphone-safari">
+    <p class="tu-movil" hidden>Tu móvil</p>
+    <h2>iPhone · Safari</h2>
+    <ol class="pasos-instalar">
+      <li>Toca <b>Compartir</b> {% include "app/_compartir.html" %} (abajo, en la barra de Safari).</li>
+      <li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li>
+      <li>Toca <b>Añadir</b>.</li>
     </ol>
   </section>
 
-  <section class="tarjeta" id="ins-iphone">
-    <h2>iPhone</h2>
+  <section class="tarjeta" id="ins-chrome" data-orden="iphone-chrome">
+    <p class="tu-movil" hidden>Tu móvil</p>
+    <h2>iPhone · Chrome</h2>
     <ol class="pasos-instalar">
-      <li>Toca el botón <b>Compartir</b>
-        <svg class="icono-compartir" viewBox="0 0 24 24" aria-label="icono de compartir"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span id="ins-donde">(abajo, en la barra de Safari)</span>.</li>
-      <li>Baja y toca <b>Añadir a pantalla de inicio</b> <span id="ins-mas" hidden>(si no sale, toca antes <b>Ver más</b>)</span>.</li>
-      <li>Toca <b>Añadir</b>. Ya tienes el icono de FoodBridge.</li>
+      <li>Toca <b>Compartir</b> {% include "app/_compartir.html" %} (arriba, a la derecha de la dirección).</li>
+      <li>Toca <b>Añadir a pantalla de inicio</b> (si no sale, toca antes <b>Ver más</b>).</li>
+      <li>Toca <b>Añadir</b>.</li>
     </ol>
   </section>
+
+  <section class="tarjeta" id="ins-android" data-orden="android">
+    <p class="tu-movil" hidden>Tu móvil</p>
+    <h2>Android · Chrome</h2>
+    <button class="btn btn-verde btn-bloque" type="button" id="ins-boton" hidden>Instalar FoodBridge</button>
+    <ol class="pasos-instalar">
+      <li>Toca el menú <span class="tecla" aria-label="tres puntos">⋮</span> (arriba a la derecha).</li>
+      <li>Toca <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b>).</li>
+      <li>Toca <b>Instalar</b>.</li>
+    </ol>
+  </section>
+
+  <p class="ayuda ins-final">Al terminar tendrás el icono de FoodBridge en la pantalla de inicio. Ábrelo y entra con tu cuenta: la próxima vez entrarás directo.</p>
 </div>
 {% endblock %}
 {% block scripts %}
 <script src="{% static 'vendor/qrcode.js' %}"></script>
-<script src="{% static 'js/instalar.js' %}?v=20261209b"></script>
+<script src="{% static 'js/instalar.js' %}?v=20261209c"></script>
 {% endblock %}
