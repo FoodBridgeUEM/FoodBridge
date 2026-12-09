@@ -6,7 +6,7 @@ Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 - [ ] Comprobar en el iPhone de Diego el **puente en vertical** (se ve entero, con botones debajo) y `#directo`.
 - [ ] Aplicar la **app (PWA)** en PythonAnywhere y probar a instalarla en el iPhone y en un Android
       (`/app/instalar/`).
-- [ ] **Visita a Lidl**: guion de demo (puente `/#directo` + instalar la app + ciclo publicar → reservar → PIN).
+- [ ] **Visita a Lidl**: guion y lista del día antes en [[visita-lidl]] (Plaza + San José, chicles y `#directo`).
       Pablo: confirmar en el BOE el art. 6.4.b y art. 7 de la Ley 1/2025 (convenios de donación) antes de citarlos.
 - [x] Portada nueva aplicada en la web y probada en el iPhone (11/11): fichas de países, puente,
       furgonetas y **FoodBridge en directo** (ordenador con `/#directo` + iPhone escaneando el QR) ✅

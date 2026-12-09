@@ -20,3 +20,4 @@ Notas del proyecto para el equipo y para Claude. Se editan con **Obsidian** y se
 - Código: https://github.com/FoodBridgeUEM/FoodBridge
 - Contactos reales del municipio: [[contactos_villaviciosa]]
 - Instrucciones que lee Claude al empezar: `CLAUDE.md` (en la raíz del proyecto)
+- [[visita-lidl]] · guion para la visita al Lidl de Villaviciosa
