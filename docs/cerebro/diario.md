@@ -13,6 +13,8 @@ Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
   debajo del puente, y en `#directo` solo sale el cartel al entregar (si no, se amontonaban).
   Probado en 12 tamaños: iPhone SE, 13, 15 Pro Max, Pixel 7, Galaxy S9+, Galaxy A55, iPad, en vertical y en
   horizontal, portátil y pantalla grande.
+- Al abrir la web o la app sale **siempre el planeta** primero (antes, con la sesión abierta, iba directo al
+  panel). Con sesión, arriba salen «Mi panel» y «Salir».
 - Preparación de la visita a **Lidl** (C/ Berlín, 2): Lidl ya dona (1.763.076 kg en 2023, según su memoria);
   la propuesta es un piloto local con registro de cada entrega (Ley 1/2025, convenios de donación desde el 2/4/2026).
 

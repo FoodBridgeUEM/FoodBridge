@@ -104,16 +104,17 @@ class MapaRegistroTests(TestCase):
 class AppMovilTests(TestCase):
     """FoodBridge como app del móvil (PWA): foodbridge/app.py."""
 
-    def test_el_icono_lleva_a_acceder_si_no_has_entrado(self):
+    def test_el_icono_abre_el_planeta(self):
         respuesta = self.client.get("/app/")
-        self.assertRedirects(respuesta, reverse("cuentas:login"))
+        self.assertRedirects(respuesta, reverse("inicio"))
 
-    def test_el_icono_lleva_al_panel_si_ya_has_entrado(self):
+    def test_con_sesion_tambien_sale_el_planeta_con_mi_panel(self):
         usuario = Usuario.objects.create_user(email="app@ejemplo.es", password="UnaClaveSegura-2026",
                                               rol=Usuario.Rol.COMERCIO, estado=Usuario.Estado.APROBADO)
         self.client.force_login(usuario)
-        respuesta = self.client.get("/app/")
-        self.assertRedirects(respuesta, reverse("cuentas:panel"))
+        respuesta = self.client.get("/app/", follow=True)
+        self.assertContains(respuesta, 'id="globo"')
+        self.assertContains(respuesta, reverse("cuentas:panel"))
 
     def test_ficha_de_la_app(self):
         import json

@@ -41,9 +41,7 @@ def comercios_en_mapa(lotes):
 
 
 def inicio(request):
-    """Página de bienvenida. Si ya has iniciado sesión, te lleva a tu panel."""
-    if request.user.is_authenticated:
-        return redirect("cuentas:panel")
+    """Página de bienvenida (el planeta). Se ve siempre; si ya has entrado, arriba sale «Mi panel»."""
     return render(request, "inicio.html")
 
 
