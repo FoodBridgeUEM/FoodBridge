@@ -29,7 +29,7 @@
     <div class="campo">
       <span class="etiqueta-campo" id="mapa-ayuda-titulo">¿Dónde está tu tienda?</span>
       <div class="mapa mapa-registro" id="mapa-registro" data-modo="elegir" role="application" aria-labelledby="mapa-ayuda-titulo" aria-describedby="mapa-ayuda"></div>
-      <div class="ayuda" id="mapa-ayuda">Toca en el mapa para marcarla. Así las entidades sociales verán dónde recoger la comida. Puedes dejarlo para más tarde.</div>
+      <div class="ayuda" id="mapa-ayuda">Al escribir la calle, el mapa sitúa tu tienda solo. Si no es exacto, toca el mapa para corregirlo.</div>
     </div>
   {% endif %}
   <button class="btn btn-verde btn-bloque" type="submit">Crear cuenta</button>
@@ -37,4 +37,4 @@
 
 <p class="ayuda centrado"><a href="{% url 'cuentas:registro_elegir' %}">← Cambiar tipo de cuenta</a></p>
 {% endblock %}
-{% block scripts %}{% if rol == "comercio" %}<script src="{% static 'vendor/leaflet.js' %}" defer></script><script src="{% static 'js/mapa.js' %}?v=20261123b" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if rol == "comercio" %}<script src="{% static 'vendor/leaflet.js' %}" defer></script><script src="{% static 'js/mapa.js' %}?v=20261209" defer></script>{% endif %}{% endblock %}

@@ -157,3 +157,15 @@ class FormulariosSeguridadTests(TestCase):
         respuesta = c.post(reverse("cuentas:login"), {"username": "x@ejemplo.es", "password": "x"})
         self.assertEqual(respuesta.status_code, 403)
         self.assertContains(respuesta, "Vuelve a intentarlo", status_code=403)
+
+
+class RegistroDireccionTests(TestCase):
+    """El comercio indica provincia, municipio y calle (el mapa la sitúa sola)."""
+
+    def test_formulario_pregunta_provincia_municipio_y_calle(self):
+        r = self.client.get(reverse("cuentas:registro", args=["comercio"]))
+        html = r.content.decode()
+        for texto in ('name="provincia"', 'value="Madrid"', 'name="municipio"', 'value="Villaviciosa de Odón"', "Calle y número"):
+            self.assertIn(texto, html)
+        self.assertLess(html.index('name="provincia"'), html.index('name="municipio"'))
+        self.assertLess(html.index('name="municipio"'), html.index('name="direccion"'))

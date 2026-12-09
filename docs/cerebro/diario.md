@@ -3,6 +3,9 @@
 Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
 
 ## 2026-12-09
+- **Registro de comercio con dirección guiada** (9/12): pregunta Provincia (Madrid) → Municipio (Villaviciosa
+  de Odón) → Calle y número, y el mapa sitúa la tienda solo (búsqueda en OpenStreetMap/Nominatim). Si no
+  acierta, se toca el mapa para corregir. Si se dejan vacíos, se usa Villaviciosa de Odón.
 - **Lugar de recogida = donde estás al publicar** (9/12): al abrir "Publicar", el móvil pide la ubicación y
   el lote se guarda con ese punto y la dirección (OpenStreetMap). La entidad lo ve en el mapa allí. Si no hay
   permiso, se usa la dirección de la tienda. Solo vale dentro de la zona de Villaviciosa. Migración `0002`.

@@ -11,7 +11,7 @@ class RegistroForm(UserCreationForm):
 
     class Meta:
         model = Usuario
-        fields = ["nombre_entidad", "email", "telefono", "direccion", "registro_oficial", "latitud", "longitud"]
+        fields = ["nombre_entidad", "email", "telefono", "municipio", "direccion", "registro_oficial", "latitud", "longitud"]
         widgets = {
             "nombre_entidad": forms.TextInput(attrs={"autocomplete": "organization"}),
             "email": forms.EmailInput(attrs={"autocomplete": "email"}),
@@ -20,6 +20,10 @@ class RegistroForm(UserCreationForm):
             "latitud": forms.HiddenInput(),
             "longitud": forms.HiddenInput(),
         }
+
+    # Solo para situar la tienda en el mapa (no se guarda: de momento todo es Comunidad de Madrid).
+    provincia = forms.CharField(label="Provincia", max_length=60, initial="Madrid", required=False,
+                                widget=forms.TextInput(attrs={"autocomplete": "address-level1"}))
 
     # Villaviciosa de Odón y alrededores: un punto fuera de esta zona es un error.
     ZONA = {"lat": (40.25, 40.45), "lon": (-4.05, -3.75)}
@@ -32,10 +36,18 @@ class RegistroForm(UserCreationForm):
             self.fields["direccion"].widget.attrs["placeholder"] = "C/ Mayor, 12"
             # Los comercios no necesitan nº de registro
             del self.fields["registro_oficial"]
+            # Provincia → municipio → calle: con eso el mapa sitúa la tienda solo.
+            self.fields["municipio"].initial = "Villaviciosa de Odón"
+            self.fields["municipio"].required = False
+            self.fields["municipio"].widget.attrs["autocomplete"] = "address-level2"
+            self.fields["direccion"].label = "Calle y número"
+            self.order_fields(["nombre_entidad", "email", "telefono", "provincia", "municipio", "direccion"])
         else:
             # De momento solo los comercios salen en el mapa.
             del self.fields["latitud"]
             del self.fields["longitud"]
+            del self.fields["provincia"]
+            del self.fields["municipio"]
             self.fields["nombre_entidad"].widget.attrs["placeholder"] = "Comedor Social San José"
             self.fields["direccion"].widget.attrs["placeholder"] = "C/ Eras, 5"
             self.fields["registro_oficial"].required = True
@@ -43,6 +55,8 @@ class RegistroForm(UserCreationForm):
 
     def clean(self):
         datos = super().clean()
+        if "municipio" in self.fields and not datos.get("municipio"):
+            datos["municipio"] = "Villaviciosa de Odón"
         lat, lon = datos.get("latitud"), datos.get("longitud")
         if (lat is None) != (lon is None):
             datos["latitud"] = datos["longitud"] = None

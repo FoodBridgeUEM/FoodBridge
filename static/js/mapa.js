@@ -38,8 +38,54 @@
       lat.value = punto.lat.toFixed(6); lon.value = punto.lng.toFixed(6);
       caja.classList.add("con-punto");
     }
-    if (lat.value && lon.value) { var p = L.latLng(parseFloat(lat.value), parseFloat(lon.value)); colocar(p); mapa.setView(p, 16); }
-    mapa.on("click", function (e) { colocar(e.latlng); });
+    var ayuda = document.getElementById("mapa-ayuda");
+    var aMano = false;   // si el comercio toca el mapa, no movemos su chincheta
+    if (lat.value && lon.value) { var p = L.latLng(parseFloat(lat.value), parseFloat(lon.value)); colocar(p); mapa.setView(p, 16); aMano = true; }
+    mapa.on("click", function (e) {
+      colocar(e.latlng); aMano = true;
+      if (ayuda) ayuda.textContent = "Ubicación marcada a mano. Puedes tocar otra vez para moverla.";
+    });
+
+    // Provincia + municipio + calle → buscamos la dirección en OpenStreetMap (Nominatim)
+    // y colocamos la tienda en el mapa automáticamente.
+    var campos = ["id_provincia", "id_municipio", "id_direccion"].map(function (id) { return document.getElementById(id); });
+    if (campos.some(function (c) { return !c; })) return;
+    var espera = null, ultima = "";
+    function buscar() {
+      var calle = campos[2].value.trim(), pueblo = campos[1].value.trim(), prov = campos[0].value.trim();
+      if (calle.length < 4 || !pueblo) return;
+      var clave = [calle, pueblo, prov].join("|").toLowerCase();
+      if (clave === ultima) return;
+      ultima = clave;
+      var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es&accept-language=es" +
+        "&street=" + encodeURIComponent(calle) + "&city=" + encodeURIComponent(pueblo) +
+        "&state=" + encodeURIComponent(prov || "Madrid") + "&country=Espa%C3%B1a";
+      if (ayuda) ayuda.textContent = "Buscando la dirección en el mapa…";
+      fetch(url, { headers: { "Accept": "application/json" } })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (res) {
+          if (clave !== ultima) return;   // ya han escrito otra cosa
+          if (!res.length) {
+            if (ayuda) ayuda.textContent = "No encontramos esa calle. Revisa el nombre o toca el mapa para marcar la tienda.";
+            return;
+          }
+          var punto = L.latLng(parseFloat(res[0].lat), parseFloat(res[0].lon));
+          aMano = false;
+          colocar(punto); mapa.setView(punto, 17);
+          if (ayuda) ayuda.textContent = "Hemos situado tu tienda aquí. Si no es exacto, toca el mapa para corregirlo.";
+        })
+        .catch(function () {
+          if (ayuda) ayuda.textContent = "No se pudo buscar la dirección. Toca el mapa para marcar la tienda.";
+        });
+    }
+    campos.forEach(function (c) {
+      c.addEventListener("input", function () {
+        clearTimeout(espera);
+        espera = setTimeout(function () { if (!aMano || c === campos[2]) buscar(); }, 900);
+      });
+      c.addEventListener("change", buscar);
+    });
+    if (!aMano && campos[2].value) buscar();
     return;
   }
 
