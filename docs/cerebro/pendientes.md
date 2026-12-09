@@ -3,7 +3,8 @@
 Volver a [[Inicio]]. Lo de arriba es lo más urgente.
 
 ## Ahora
-- [ ] Tras la visita a Lidl: enviar el correo de [[email-lidl]] y guardar su respuesta (captura/PDF) como prueba.
+- [x] Correo al encargado de Lidl enviado (9/12, desde el Gmail del proyecto, con el correo UEM de Diego en copia). Ver [[email-lidl]].
+- [ ] Revisar el Gmail del proyecto **cada hora** (se lo prometimos) y guardar la respuesta de Lidl (captura/PDF) como prueba.
 - [ ] Probar en el iPhone a registrar un comercio de prueba escribiendo una calle real de Villaviciosa
   y ver que el mapa pone la chincheta en su sitio (luego borrarlo desde el panel de admin).
 - [ ] Probar en el Lidl (antes de la visita) que al publicar con Plaza sale "Lidl" como lugar de recogida:

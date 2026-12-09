@@ -1,5 +1,9 @@
 # Correo para el encargado de Lidl (tras la visita)
 
+✅ **Enviado el 9/12/2026** desde el Gmail del proyecto (con el correo de la UEM de Diego en copia).
+La versión enviada empezaba presentándose como «Diego, del proyecto FoodBridge, que le dejó su número» y
+firmaba con los nombres de los 7 (no se guardan aquí: el repositorio es público).
+
 Volver a [[visita-lidl]] · [[pendientes]]
 
 > **Antes de enviarlo:** cambia lo que va entre [corchetes]. Envíalo desde el **correo de la universidad** y

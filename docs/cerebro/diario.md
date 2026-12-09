@@ -3,6 +3,10 @@
 Qué se hizo en cada sesión (lo más reciente arriba). Volver a [[Inicio]].
 
 ## 2026-12-09
+- **Visita a Lidl Villaviciosa**: al encargado le pareció interesante y pidió los enlaces para probarlo. Avisó de
+  que lo ve complicado (empresa grande) y de que ya tienen la **bolsa antidesperdicio** (fruta y verdura rebajada).
+  Respuesta: FoodBridge la complementa (entra con lo que ya no se vende). Correo enviado con enlaces, cuentas de
+  prueba, propuesta de un mes y confirmación para responder. Texto en [[email-lidl]].
 - **Registro de comercio con dirección guiada** (9/12): pregunta Provincia (Madrid) → Municipio (Villaviciosa
   de Odón) → Calle y número, y el mapa sitúa la tienda solo (búsqueda en OpenStreetMap/Nominatim). Si no
   acierta, se toca el mapa para corregir. Si se dejan vacíos, se usa Villaviciosa de Odón.
